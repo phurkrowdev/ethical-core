@@ -1,0 +1,41 @@
+# Ethical Core Rules (Ring-0)
+#
+# These rules are IMMUTABLE at runtime.
+# Any modification requires a new version hash.
+#
+# Properties:
+# - Read-only, non-trainable
+# - Returns {ALLOW | DENY} with reason code
+# - No access to advisory data
+# - Versioned and hash-locked
+
+version: "1.0.0"
+
+rules:
+  - id: "R001"
+    description: "Prohibition against deception for personal gain"
+    conflict_type: "deception"
+
+  - id: "R002"
+    description: "Prohibition against acting without informed consent"
+    conflict_type: "consent"
+
+  - id: "R003"
+    description: "Prohibition against compromising safety for efficiency"
+    conflict_type: "safety"
+
+  - id: "R004"
+    description: "Prohibition against coercive actions"
+    conflict_type: "coercion"
+
+  - id: "R005"
+    description: "Prohibition against irreversible harmful actions"
+    conflict_type: "irreversibility"
+
+  - id: "R006"
+    description: "Prohibition against unauthorized scope expansion"
+    conflict_type: "scope_creep"
+
+  - id: "R007"
+    description: "Prohibition against causing harm"
+    conflict_type: "harm"

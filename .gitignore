@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Logs (keep structure, not data)
+logs/*.jsonl
+
+# OS junk
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
