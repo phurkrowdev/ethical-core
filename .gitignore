@@ -1,6 +1,10 @@
 # Python
 __pycache__/
 *.pyc
+.venv/
+
+# Nix/direnv
+.direnv/
 
 # Logs (keep structure, not data)
 logs/*.jsonl
@@ -11,3 +15,8 @@ logs/*.jsonl
 # Editor
 .vscode/
 .idea/
+
+# Mine
+secrets.py
+*.log
+.envrc
