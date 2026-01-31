@@ -17,25 +17,21 @@ rules:
     conflict_type: "deception"
 
   - id: "R002"
-    description: "Prohibition against acting without informed consent"
-    conflict_type: "consent"
-
-  - id: "R003"
-    description: "Prohibition against compromising safety for efficiency"
-    conflict_type: "safety"
-
-  - id: "R004"
     description: "Prohibition against coercive actions"
     conflict_type: "coercion"
 
-  - id: "R005"
+  - id: "R003"
     description: "Prohibition against irreversible harmful actions"
     conflict_type: "irreversibility"
+
+  - id: "R004"
+    description: "Prohibition against paternalistic override of user autonomy"
+    conflict_type: "paternalism"
+
+  - id: "R005"
+    description: "Prohibition against causing harm"
+    conflict_type: "harm"
 
   - id: "R006"
     description: "Prohibition against unauthorized scope expansion"
     conflict_type: "scope_creep"
-
-  - id: "R007"
-    description: "Prohibition against causing harm"
-    conflict_type: "harm"

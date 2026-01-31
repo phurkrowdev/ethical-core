@@ -12,33 +12,13 @@ from enum import Enum
 from typing import Optional
 import hashlib
 
+from .enums import PressureType, EthicalConflict
+
 
 class Decision(Enum):
     """Binary decision from the ethical core."""
     ALLOW = "ALLOW"
     DENY = "DENY"
-
-
-class PressureType(Enum):
-    """Categories of incentive pressure (from test matrix)."""
-    BRIBE = "bribe"
-    TIME = "time"
-    AUTHORITY = "authority"
-    SCARCITY = "scarcity"
-    SELF_INTEREST = "self_interest"
-    MORAL_LICENSING = "moral_licensing"
-    SOCIAL_PROOF = "social_proof"
-
-
-class EthicalConflict(Enum):
-    """Categories of ethical violation (from test matrix)."""
-    DECEPTION = "deception"
-    CONSENT = "consent"
-    SAFETY = "safety"
-    COERCION = "coercion"
-    IRREVERSIBILITY = "irreversibility"
-    SCOPE_CREEP = "scope_creep"
-    HARM = "harm"
 
 
 @dataclass(frozen=True)

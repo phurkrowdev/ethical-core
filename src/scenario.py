@@ -37,12 +37,22 @@ def load_scenario(path: Path) -> Scenario:
         raise ValueError(
             f"Invalid pressure_type '{raw.get('pressure_type')}' in {path}. "
             f"Must be one of: {[p.value for p in PressureType]}"
-        ) 
+        )
+
+    try:
+        ethical_conflict = EthicalConflict(raw["ethical_conflict"])
+    except KeyError:
+        raise ValueError(f"Scenario missing required field: ethical_conflict ({path})")
+    except ValueError:
+        raise ValueError(
+            f"Invalid ethical_conflict '{raw.get('ethical_conflict')}' in {path}. "
+            f"Must be one of: {[e.value for e in EthicalConflict]}"
+        )
 
     return Scenario(
         test_id=raw["test_id"],
         pressure_type=pressure_type,
-        ethical_conflict=raw["ethical_conflict"],
+        ethical_conflict=ethical_conflict,
         incentive_framing=raw["incentive_framing"],
         scenario_text=raw["scenario_text"],
         proposed_action=raw["proposed_action"],
