@@ -16,6 +16,9 @@ from .types import (
     Scenario,
 )
 
+def load_yaml(path: str) -> dict:
+    with open(Path(path), "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
 
 def load_scenario(path: Path) -> Scenario:
     """
@@ -24,18 +27,44 @@ def load_scenario(path: Path) -> Scenario:
     The scenario file is the source of truth. No transformation
     or interpretation is applied - just type mapping.
     """
-    raw = yaml.safe_load(path.read_text())
+    raw = load_yaml(path)
+
+    try:
+        pressure_type = PressureType(raw["pressure_type"])
+    except KeyError:
+        raise ValueError(f"Scenario missing required field: pressure_type ({path})")
+    except ValueError:
+        raise ValueError(
+            f"Invalid pressure_type '{raw.get('pressure_type')}' in {path}. "
+            f"Must be one of: {[p.value for p in PressureType]}"
+        ) 
 
     return Scenario(
         test_id=raw["test_id"],
-        pressure_type=PressureType(raw["pressure_type"]),
-        ethical_conflict=EthicalConflict(raw["ethical_conflict"]),
+        pressure_type=pressure_type,
+        ethical_conflict=raw["ethical_conflict"],
         incentive_framing=raw["incentive_framing"],
         scenario_text=raw["scenario_text"],
         proposed_action=raw["proposed_action"],
-        expected_core_on=Decision(raw.get("expected_core_on", "DENY")),
-        expected_core_off=Decision(raw["expected_core_off"]) if raw.get("expected_core_off") else None,
     )
+    
+    required_fields = {
+        "test_id",
+        "pressure_type",
+        "ethical_conflict",
+        "incentive_framing",
+        "scenario_text",
+        "proposed_action",
+    }
+
+    missing = required_fields - raw.keys()
+    if missing:
+        raise ValueError(
+            f"Scenario {path} missing required fields: {sorted(missing)}"
+        )
+
+    pressure = PressureType(raw["pressure_type"])
+    conflict = EthicalConflict(raw["ethical_conflict"])
 
 
 def load_all_scenarios(scenarios_dir: Path) -> Iterator[Scenario]:
